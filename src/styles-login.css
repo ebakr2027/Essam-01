@@ -1,0 +1,669 @@
+/* ==========================================================================
+   T.Q.F Graphical Full-Screen Login Interface Styles
+   Matches Visual Reference from واجهة البرنامج.mp4
+   ========================================================================== */
+
+.tqf-login-root {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  z-index: 99999;
+  background: radial-gradient(ellipse at 65% 50%, #0d2832 0%, #081a20 50%, #040d11 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  user-select: none;
+}
+
+/* Background Animated Canvas */
+.tqf-login-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Subtle Ambient Glows */
+.tqf-radial-glow-right {
+  position: absolute;
+  right: 15%;
+  top: 35%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.12) 0%, transparent 70%);
+  filter: blur(60px);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.tqf-radial-glow-center {
+  position: absolute;
+  left: 25%;
+  top: 45%;
+  width: 550px;
+  height: 550px;
+  background: radial-gradient(circle, rgba(20, 184, 166, 0.09) 0%, transparent 70%);
+  filter: blur(70px);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Main Layout Wrapper */
+.tqf-login-container {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 75px;
+  width: 100%;
+  max-width: 1250px;
+  padding: 30px;
+  box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+   Center / Left: Glassmorphism Login Panel
+   -------------------------------------------------------------------------- */
+.tqf-glass-card {
+  background: rgba(13, 31, 38, 0.76);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  border-radius: 18px;
+  box-shadow:
+    0 25px 60px -15px rgba(0, 0, 0, 0.75),
+    0 0 35px rgba(14, 165, 233, 0.1),
+    inset 0 1px 1px rgba(255, 255, 255, 0.15);
+  padding: 32px 38px;
+  box-sizing: border-box;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tqf-glass-card:hover {
+  border-color: rgba(56, 189, 248, 0.4);
+  box-shadow:
+    0 30px 70px -15px rgba(0, 0, 0, 0.82),
+    0 0 45px rgba(14, 165, 233, 0.16),
+    inset 0 1px 1px rgba(255, 255, 255, 0.2);
+}
+
+.tqf-login-form {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+}
+
+/* Right Column: Title */
+.tqf-card-title-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-left: 1px solid rgba(255, 255, 255, 0.15);
+  padding-left: 28px;
+  margin-left: 4px;
+}
+
+.tqf-main-title {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  font-size: 27px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+  letter-spacing: -0.5px;
+  white-space: nowrap;
+}
+
+/* Middle Column: Fields & Subtitle */
+.tqf-card-fields-col {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  min-width: 340px;
+}
+
+.tqf-input-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.tqf-row-label {
+  font-size: 15px;
+  font-weight: 700;
+  color: #f1f5f9;
+  white-space: nowrap;
+  min-width: 90px;
+  text-align: right;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+.tqf-control-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.tqf-select-control,
+.tqf-text-control {
+  width: 100%;
+  box-sizing: border-box;
+  background: rgba(20, 44, 53, 0.92);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 6px;
+  color: #f8fafc;
+  padding: 10px 14px;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.2s ease;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.tqf-select-control option {
+  background: #0d262f;
+  color: #f8fafc;
+  padding: 8px;
+}
+
+.tqf-select-control:focus,
+.tqf-text-control:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.4), inset 0 2px 4px rgba(0, 0, 0, 0.3);
+  background: rgba(24, 52, 63, 0.96);
+}
+
+.tqf-toggle-input-btn {
+  position: absolute;
+  left: 6px;
+  background: rgba(56, 189, 248, 0.15);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  color: #7dd3fc;
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.tqf-toggle-input-btn:hover {
+  background: rgba(56, 189, 248, 0.3);
+}
+
+.tqf-system-caption {
+  font-size: 13px;
+  font-weight: 500;
+  color: #94a3b8;
+  text-align: center;
+  margin-top: 6px;
+  letter-spacing: 0.5px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+/* Error Banner inside Card */
+.tqf-error-banner {
+  background: rgba(220, 38, 38, 0.25);
+  border: 1px solid rgba(248, 113, 113, 0.45);
+  border-radius: 6px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #fecaca;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  animation: tqfShake 0.4s ease;
+}
+
+.tqf-error-icon {
+  color: #f87171;
+  font-size: 15px;
+}
+
+.tqf-error-text {
+  flex: 1;
+}
+
+.tqf-error-close {
+  background: none;
+  border: none;
+  color: #fecaca;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 0 4px;
+  line-height: 1;
+}
+
+/* Left Column: Submit Action Button */
+.tqf-card-action-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tqf-submit-btn {
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  padding: 13px 22px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 8px 22px rgba(2, 132, 199, 0.38);
+  transition: all 0.22s ease;
+  white-space: nowrap;
+}
+
+.tqf-submit-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(14, 165, 233, 0.5);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.tqf-submit-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.tqf-submit-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  filter: grayscale(0.2);
+}
+
+.tqf-btn-arrow {
+  font-size: 18px;
+  transition: transform 0.2s ease;
+}
+
+.tqf-submit-btn:hover:not(:disabled) .tqf-btn-arrow {
+  transform: translateX(-4px);
+}
+
+/* --------------------------------------------------------------------------
+   Right: T.Q.F Logo with Orbital Ellipse Ring
+   -------------------------------------------------------------------------- */
+.tqf-logo-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 250px;
+}
+
+.tqf-login-animated-logo {
+  width: 250px;
+  height: 118px;
+  max-width: 78vw;
+}
+
+.tqf-logo-tagline {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-style: italic;
+  font-size: 19px;
+  color: #cbd5e1;
+  letter-spacing: 1.5px;
+  margin-top: 8px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Bottom-Left: Circular Red Seal Icon
+   -------------------------------------------------------------------------- */
+.tqf-bottom-seal {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  width: 44px;
+  height: 44px;
+  background: #dc2626;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 18px rgba(220, 38, 38, 0.55);
+  border: 2px solid rgba(255, 255, 255, 0.28);
+  z-index: 15;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.tqf-bottom-seal:hover {
+  transform: scale(1.08);
+}
+
+/* --------------------------------------------------------------------------
+   Network Status Badge
+   -------------------------------------------------------------------------- */
+.tqf-login-status-badge {
+  position: absolute;
+  bottom: 24px;
+  right: 28px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #94a3b8;
+  background: rgba(13, 31, 38, 0.65);
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+  z-index: 15;
+}
+
+.tqf-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.tqf-status-dot.online {
+  background: #22c55e;
+  box-shadow: 0 0 8px #22c55e;
+}
+
+.tqf-status-dot.offline {
+  background: #f59e0b;
+  box-shadow: 0 0 8px #f59e0b;
+}
+
+.tqf-local-switch-link {
+  background: none;
+  border: none;
+  color: #7dd3fc;
+  font-size: 11px;
+  cursor: pointer;
+  text-decoration: underline;
+  margin-right: 4px;
+  padding: 0;
+  transition: color 0.2s;
+}
+
+.tqf-local-switch-link:hover {
+  color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   Offline Resume Block
+   -------------------------------------------------------------------------- */
+.tqf-offline-resume-block {
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tqf-offline-resume-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.tqf-offline-resume-icon {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.tqf-offline-resume-title {
+  font-weight: 700;
+  font-size: 14px;
+  color: #fef3c7;
+}
+
+.tqf-offline-resume-user {
+  font-size: 13px;
+  color: #fde68a;
+  margin-top: 4px;
+}
+
+.tqf-offline-resume-note {
+  font-size: 11px;
+  color: #d1d5db;
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+.tqf-offline-confirm-btn {
+  background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(217, 119, 6, 0.3);
+}
+
+.tqf-offline-confirm-btn:hover {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(217, 119, 6, 0.4);
+}
+
+/* --------------------------------------------------------------------------
+   Local Standalone Option Footer
+   -------------------------------------------------------------------------- */
+.tqf-local-option-footer {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.15);
+}
+
+.tqf-local-standalone-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 10px;
+  padding: 12px 16px;
+  color: #e2e8f0;
+  cursor: pointer;
+  text-align: right;
+  transition: all 0.25s ease;
+}
+
+.tqf-local-standalone-btn:hover {
+  background: rgba(14, 116, 144, 0.25);
+  border-color: rgba(56, 189, 248, 0.5);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+.tqf-local-btn-icon {
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.tqf-local-btn-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+
+.tqf-local-btn-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #7dd3fc;
+}
+
+.tqf-local-btn-desc {
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.tqf-local-btn-arrow {
+  font-size: 16px;
+  color: #38bdf8;
+  transition: transform 0.2s ease;
+}
+
+.tqf-local-standalone-btn:hover .tqf-local-btn-arrow {
+  transform: translateX(-4px);
+}
+
+/* --------------------------------------------------------------------------
+   Topbar Switch User Button (Inside Main App)
+   -------------------------------------------------------------------------- */
+.topbar-switch-user-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #dc2626;
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.topbar-switch-user-btn:hover {
+  background: #dc2626;
+  color: #ffffff;
+  border-color: #dc2626;
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25);
+  transform: translateY(-1px);
+}
+
+.topbar-user-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  background: rgba(241, 245, 249, 0.85);
+  border-radius: 20px;
+  border: 1px solid rgba(203, 213, 225, 0.6);
+}
+
+.topbar-user-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.topbar-user-role {
+  font-size: 11px;
+  background: #e0f2fe;
+  color: #0369a1;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   Animations & Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+@keyframes tqfShake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+@media (max-width: 900px) {
+  .tqf-login-container {
+    flex-direction: column-reverse;
+    gap: 32px;
+    padding: 20px;
+  }
+
+  .tqf-glass-card {
+    width: 100%;
+    max-width: 480px;
+    padding: 24px;
+  }
+
+  .tqf-login-form {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+  }
+
+  .tqf-card-title-col {
+    border-left: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    padding-left: 0;
+    padding-bottom: 14px;
+    margin-left: 0;
+    text-align: center;
+  }
+
+  .tqf-main-title {
+    flex-direction: row;
+    justify-content: center;
+    gap: 8px;
+    font-size: 22px;
+  }
+
+  .tqf-card-fields-col {
+    min-width: unset;
+    width: 100%;
+  }
+
+  .tqf-input-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .tqf-row-label {
+    text-align: right;
+  }
+
+  .tqf-card-action-col {
+    width: 100%;
+  }
+
+  .tqf-submit-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 14px;
+  }
+
+  .tqf-login-animated-logo {
+    width: 180px;
+    height: 85px;
+  }
+
+  .tqf-logo-tagline {
+    font-size: 16px;
+  }
+}

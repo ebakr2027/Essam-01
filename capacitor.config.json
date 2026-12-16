@@ -1,0 +1,10 @@
+{
+  "appId": "com.albakr.meatfactoryerp",
+  "appName": "مصنع البكر",
+  "webDir": "dist",
+  "backgroundColor": "#f5f4f2",
+  "server": {
+    "hostname": "localhost",
+    "androidScheme": "https"
+  }
+}
